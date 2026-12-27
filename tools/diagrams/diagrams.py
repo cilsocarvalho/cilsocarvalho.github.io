@@ -2,6 +2,8 @@
 
 Run:  python3 tools/diagrams/diagrams.py   (writes public/architecture/*.svg)
 """
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -9,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from lib import Diagram  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "public" / "architecture"
+STEPS = Path(__file__).resolve().parents[2] / "src" / "data" / "diagram-steps.json"
 A = "aws/"
 
 
@@ -320,7 +323,7 @@ def gcp_data():
 def eks_platform():
     d = Diagram("eks-platform", "Occurrence management platform: microservices on Amazon EKS",
                 "Carrier APIs via API Gateway + VPC Link · EKS across 3 AZs · GitOps with Argo CD · SQS + DLQ · Direct Connect to on-premises",
-                "IN DEVELOPMENT")
+                "IN QA")
     d.node("car", 60, 250, A + "Internet.svg", "Carriers", "Partner systems", s=44)
     d.node("bb", 60, 355, "brand:bitbucket", "Bitbucket", "K8s manifests", s=40)
     d.group(120, 108, 970, 664, "cloud", "AWS Cloud")
@@ -400,6 +403,16 @@ FOCUS = {
     "gcp-data": (20, 215, 1160, 743),
 }
 
+def write_steps():
+    """Marker positions of every numbered step, used by the project explorer to zoom."""
+    data = {}
+    for f in ALL:
+        svg = (OUT / f"{f().slug}.svg").read_text()
+        found = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="11"[^>]*/><text[^>]*>(\d+)</text>', svg)
+        data[f().slug] = [[float(x), float(y)] for x, y, n in sorted(found, key=lambda m: int(m[2]))]
+    STEPS.write_text(json.dumps(data, indent=2) + "\n")
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     for f in ALL:
@@ -407,3 +420,4 @@ if __name__ == "__main__":
         if only and d.slug not in only:
             continue
         print(d.save(OUT))  # pass FOCUS.get(d.slug) to also write close-up crops
+    write_steps()

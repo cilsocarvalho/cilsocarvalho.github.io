@@ -7,7 +7,7 @@ import path from "node:path";
 
 const SITE = "https://cilsocarvalho.github.io";
 const DIST = path.resolve("dist");
-const DIAGRAM_VERSION = "2026-12";
+const DIAGRAM_VERSION = "2026-12b";
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -54,11 +54,12 @@ try {
 <meta property="og:title" content="${esc(study.title)}" />
 <meta property="og:description" content="${esc(study.summary)}" />
 <meta property="og:url" content="${url}" />
-<meta property="og:image" content="${SITE}/architecture/${study.slug}.svg" />
+<meta property="og:image" content="${SITE}/og.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
-  :root { color-scheme: light; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --accent: #1d4ed8; --bg: #ffffff; --soft: #f8fafc; }
+  :root { color-scheme: light; --fg: #151a2d; --muted: #4d566e; --line: #cfd6e8; --accent: #1c3fae; --bg: #ffffff; --soft: #edf1fb; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; }
   .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
   a { color: var(--accent); }
   .back { font-size: 15px; text-decoration: none; }
@@ -84,7 +85,7 @@ try {
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="/#projects">&larr; All case studies</a>
+  <a class="back" href="/#projects">&larr; All projects</a>
   <div><span class="status">${esc(study.status)}</span></div>
   <h1>${esc(study.title)}</h1>
   <p class="summary">${esc(study.summary)}</p>

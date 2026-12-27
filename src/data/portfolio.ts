@@ -3,7 +3,7 @@ export const GITHUB_URL = "https://github.com/cilsocarvalho";
 export const EMAIL = "cilsocarvalho@gmail.com";
 
 export const navItems = [
-  { label: "Case studies", href: "#projects" },
+  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Certifications", href: "#certifications" },
@@ -28,8 +28,9 @@ export const timeline = [
     "points": [
       "Primary infrastructure administrator for 12+ AWS accounts and 3 GCP data pipeline and data warehouse environments.",
       "Implemented and operate production hybrid connectivity between AWS and on-premises (Site-to-Site and Client VPN, Transit Gateway, BGP).",
-      "Designed and implemented a containerized platform on Amazon ECS in a Control Tower multi-account landing zone; designed a microservices platform on Amazon EKS with Argo CD, now in development.",
-  "Built an AI-assisted operations workflow on Amazon Bedrock and multi-account FinOps reporting (Athena, Lambda, CloudFront).",
+      "Designed and implemented a containerized platform on Amazon ECS in a Control Tower multi-account landing zone; designed a microservices platform on Amazon EKS with Argo CD, now deployed to QA.",
+      "Built an AI-assisted operations workflow on Amazon Bedrock and multi-account FinOps reporting (Athena, Lambda, CloudFront).",
+      "Cut BigQuery and Airflow cost by 50% through procedure optimization and data deduplication.",
       "Build and maintain AWS infrastructure as code with Terraform and CI/CD pipelines.",
       "Received the company's Merit Employee award in 2026."
     ]
@@ -166,4 +167,9 @@ export const trainingBadges = [
     "status": "Issued 11 Dec 2022",
     "url": "https://www.credly.com/badges/1738b56c-1a0f-4cc8-ab01-9fe23b171f22"
   }
+];
+
+export const education = [
+  { name: "MBA in Cloud Engineering & Architecture", school: "FIAP", year: "2026" },
+  { name: "Degree in Information Technology Management", school: "FAC São Roque", year: "2015" },
 ];

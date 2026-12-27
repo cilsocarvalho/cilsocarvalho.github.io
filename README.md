@@ -13,7 +13,7 @@ python3 tools/diagrams/diagrams.py            # regenerate every diagram
 python3 tools/diagrams/diagrams.py aiops      # regenerate one
 ```
 
-Case study text lives in `src/data/case-studies.ts`.
+Case study text lives in `src/data/case-studies.ts`. The generator also writes `src/data/diagram-steps.json`, the position of every numbered step, which the project explorer uses to zoom into the diagram during a walkthrough.
 
 ## Stack
 

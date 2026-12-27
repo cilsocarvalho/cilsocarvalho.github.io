@@ -1,4 +1,4 @@
-export type CaseStatus = "In production" | "In development" | "Implemented" | "Architecture" | "Operations";
+export type CaseStatus = "In production" | "In QA" | "Implemented" | "Architecture" | "Operations";
 
 export interface CaseStudyData {
   slug: string;
@@ -69,13 +69,13 @@ export const caseStudies: CaseStudyData[] = [
   {
     slug: "eks-platform",
     title: "Occurrence management platform on Amazon EKS",
-    status: "In development",
+    status: "In QA",
     summary:
       "Carrier-facing microservices on Amazon EKS across three Availability Zones, deployed with Argo CD and connected to on-premises systems over AWS Direct Connect.",
     problem:
       "Carriers report shipment occurrences through different protocols (REST, SOAP and others), and every occurrence has to reach the on-premises system of record reliably, with a cloud copy available for analytics.",
     built:
-      "Designed and documented the AWS architecture, now running in the development environment: API Gateway exposes the carrier APIs and reaches an internal load balancer through a VPC Link; an EKS cluster across three Availability Zones runs separate controllers for REST, SOAP and generic interfaces plus a queue consumer; images live in Amazon ECR and Argo CD syncs Kubernetes manifests from Bitbucket. Occurrences are stored in DynamoDB and buffered in SQS with a dead-letter queue, the on-premises Oracle cluster is reached through Direct Connect (partner hosted connection, private VIF), and a scheduled export lands data in S3 for Glue and Athena. CloudWatch, Managed Grafana, CloudTrail, IAM and Certificate Manager cover operations and security.",
+      "Designed and documented the AWS architecture, now deployed to the QA environment: API Gateway exposes the carrier APIs and reaches an internal load balancer through a VPC Link; an EKS cluster across three Availability Zones runs separate controllers for REST, SOAP and generic interfaces plus a queue consumer; images live in Amazon ECR and Argo CD syncs Kubernetes manifests from Bitbucket. Occurrences are stored in DynamoDB and buffered in SQS with a dead-letter queue, the on-premises Oracle cluster is reached through Direct Connect (partner hosted connection, private VIF), and a scheduled export lands data in S3 for Glue and Athena. CloudWatch, Managed Grafana, CloudTrail, IAM and Certificate Manager cover operations and security.",
     flow: [
       "Carriers call the APIs over HTTPS through API Gateway.",
       "A VPC Link forwards requests to an internal load balancer in private subnets.",
@@ -91,7 +91,7 @@ export const caseStudies: CaseStudyData[] = [
       "Direct Connect instead of a VPN for steady, private access to the on-premises database.",
     ],
     result:
-      "A design where carrier occurrences enter through one managed API, run on independently scalable services, reach the on-premises system privately and land in the data lake for analytics. Validated in the development environment.",
+      "A design where carrier occurrences enter through one managed API, run on independently scalable services, reach the on-premises system privately and land in the data lake for analytics. Deployed to the QA environment.",
     tags: ["Amazon EKS", "Argo CD", "API Gateway", "SQS", "Direct Connect", "DynamoDB"],
   },
   {
@@ -266,14 +266,15 @@ export const caseStudies: CaseStudyData[] = [
       "Keep parent and child DAG behavior explicit.",
     ],
     result:
-      "Failed runs are traced to a root cause and fixed at the source, keeping warehouse data current.",
+      "BigQuery and Airflow cost cut by 50% through procedure optimization and data deduplication, with failed runs fixed at the source.",
     tags: ["Cloud Composer", "Airflow", "BigQuery", "Cloud Storage", "SQL"],
   },
 ];
 
-export const heroDiagrams = [
-  { slug: "ecs-platform", label: "Containers on ECS" },
-  { slug: "eks-platform", label: "Microservices on EKS" },
-  { slug: "hybrid-connectivity", label: "Hybrid networking" },
-  { slug: "aiops", label: "AIOps on Bedrock" },
+// How the project explorer groups the case studies.
+export const projectGroups = [
+  { title: "Platforms", slugs: ["ecs-platform", "eks-platform", "carrier-integration"] },
+  { title: "Networking and migration", slugs: ["hybrid-connectivity", "sales-portal"] },
+  { title: "Operations and cost", slugs: ["aiops", "finops"] },
+  { title: "Data and analytics", slugs: ["occurrences-ai", "analytics-library", "gcp-data"] },
 ];
