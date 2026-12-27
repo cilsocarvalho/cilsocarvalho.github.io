@@ -12,8 +12,8 @@ OUT = Path(__file__).resolve().parents[2] / "public" / "architecture"
 A = "aws/"
 
 
-def family_club():
-    d = Diagram("family-club", "LG Family Club: containerized platform on Amazon ECS",
+def ecs_platform():
+    d = Diagram("ecs-platform", "Multi-account container platform on Amazon ECS",
                 "Multi-account landing zone (Control Tower) · us-east-1 · ECS, Aurora, ElastiCache, SQS, EventBridge",
                 "IN PRODUCTION")
     d.node("users", 85, 305, A + "Users.svg", "Platform users")
@@ -163,7 +163,7 @@ def finops():
 
 
 def occurrences():
-    d = Diagram("occurrences-ai", "Occurrences Report Intelligence: conversational analytics on Bedrock",
+    d = Diagram("occurrences-ai", "Conversational analytics assistant on Amazon Bedrock",
                 "Ask questions in PT / EN / KO · Amazon Nova Pro writes and explains Athena queries over occurrence data",
                 "IN PRODUCTION")
     d.node("users", 85, 300, A + "Users.svg", "Business users", "PT · EN · KO")
@@ -193,20 +193,20 @@ def occurrences():
 
 
 def carrier():
-    d = Diagram("carrier-integration", "Carrier Integration Portal: event-driven logistics on SQS FIFO",
-                "Ordered, idempotent shipment flow between LG systems and carriers · Transit Gateway to on-premises",
+    d = Diagram("carrier-integration", "Event-driven carrier integration on SQS FIFO",
+                "Ordered, idempotent shipment flow between internal systems and carriers · Transit Gateway to on-premises",
                 "IN PRODUCTION")
     d.group(30, 115, 205, 300, "dc", "On-premises")
-    d.node("lg", 132, 300, A + "Officebuilding.svg", "LG logistics\nsystems", "Shipment orders")
+    d.node("wms", 132, 300, A + "Officebuilding.svg", "Logistics\nsystems", "Shipment orders")
     d.group(260, 115, 860, 655, "cloud", "AWS Cloud")
     d.node("tgw", 365, 300, A + "AWSTransitGateway.svg", "Transit Gateway", "Private hybrid link")
-    d.node("q1", 545, 300, A + "AmazonSimpleQueueService.svg", "SQS FIFO", "carrier-payload")
+    d.node("q1", 545, 300, A + "AmazonSimpleQueueService.svg", "SQS FIFO", "Payload queue")
     d.node("f1", 725, 300, A + "AWSLambda.svg", "Lambda", "Build carrier payload")
-    d.node("q2", 905, 300, A + "AmazonSimpleQueueService.svg", "SQS FIFO", "carrier-dispatch")
+    d.node("q2", 905, 300, A + "AmazonSimpleQueueService.svg", "SQS FIFO", "Dispatch queue")
     d.node("f2", 905, 500, A + "AWSLambda.svg", "Lambda", "Dispatch to carrier API")
     d.node("carriers", 1190, 500, A + "Internet.svg", "Carriers", "External APIs")
     d.node("apigw", 1030, 680, A + "AmazonAPIGateway.svg", "API Gateway", "Status webhooks", s=44)
-    d.node("q3", 845, 680, A + "AmazonSimpleQueueService.svg", "SQS FIFO", "carrier-status", s=44)
+    d.node("q3", 845, 680, A + "AmazonSimpleQueueService.svg", "SQS FIFO", "Status queue", s=44)
     d.node("f3", 665, 680, A + "AWSLambda.svg", "Lambda", "Status consumer", s=44)
     d.node("ddb", 485, 680, A + "AmazonDynamoDB.svg", "DynamoDB", "Shipment state", s=44)
     d.node("graf", 132, 680, "brand:grafana", "Grafana", "Operations dashboards", s=44)
@@ -226,7 +226,7 @@ def carrier():
 
 
 def sales_portal():
-    d = Diagram("sales-portal", "Sales ADM Portal: lift-and-shift from VMware to AWS",
+    d = Diagram("sales-portal", "Sales portal: lift-and-shift from VMware to AWS",
                 "Laravel/PHP and Java application · sa-east-1 · WAF IP allow-list · RDS for Oracle Multi-AZ",
                 "ARCHITECTURE")
     d.group(30, 115, 245, 400, "dc", "Current state")
@@ -264,10 +264,10 @@ def sales_portal():
 
 
 def analytics():
-    d = Diagram("analytics-library", "CDP Analytics Library: authenticated reporting portal",
+    d = Diagram("analytics-library", "Authenticated analytics portal",
                 "Vue application · Cognito · CloudFront + S3 · API Gateway, Lambda and SES · provisioned with Terraform",
                 "IMPLEMENTED")
-    d.node("users", 85, 300, A + "Users.svg", "Marketing teams", "LG Brazil")
+    d.node("users", 85, 300, A + "Users.svg", "Marketing teams", "Authorized users")
     d.group(170, 115, 900, 655, "cloud", "AWS Cloud")
     d.node("cf", 300, 300, A + "AmazonCloudFront.svg", "Amazon CloudFront", "Portal + API routing")
     d.node("s3", 300, 520, A + "AmazonSimpleStorageService.svg", "Amazon S3", "Vue application")
@@ -385,12 +385,12 @@ def eks_platform():
     return d
 
 
-ALL = [eks_platform, family_club, hybrid, aiops, finops, occurrences, carrier, sales_portal, analytics, gcp_data]
+ALL = [eks_platform, ecs_platform, hybrid, aiops, finops, occurrences, carrier, sales_portal, analytics, gcp_data]
 
 # Close-up crops (x, y, w, h) at the 1280×820 aspect ratio, for cards and phones.
 FOCUS = {
     "eks-platform": (350, 180, 760, 487),
-    "family-club": (430, 140, 820, 525),
+    "ecs-platform": (430, 140, 820, 525),
     "hybrid-connectivity": (25, 105, 830, 532),
     "aiops": (300, 140, 940, 602),
     "finops": (315, 140, 935, 599),

@@ -9,7 +9,7 @@ const CaseStudy = ({ slug }: { slug: string }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const study = caseStudies.find((item) => item.slug === slug);
   if (!study) return null;
-  const src = `/architecture/${study.slug}.svg?v=2026-10c`;
+  const src = `/architecture/${study.slug}.svg?v=2026-12`;
   return (
     <Dialog open={searchParams.get("project") === slug} onOpenChange={(open) => {
       setSearchParams((current) => {

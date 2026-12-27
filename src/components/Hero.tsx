@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const AVATAR = "https://avatars.githubusercontent.com/u/92828760?s=240&v=4";
 const facts = [
-  { term: "Today", value: "Cloud infrastructure at LG CNS" },
+  { term: "Today", value: "Cloud infrastructure, global IT services company" },
   { term: "Scope", value: "12+ AWS accounts, 3 GCP environments" },
   { term: "Experience", value: "10+ years in IT" },
   { term: "Certification", value: "AWS Solutions Architect – Associate" },
@@ -75,7 +75,7 @@ const Hero = () => {
           <div id="hero-diagram" role="tabpanel" className="overflow-x-auto p-3 sm:p-5">
             <img
               key={active}
-              src={`/architecture/${active}.svg?v=2026-10c`}
+              src={`/architecture/${active}.svg?v=2026-12`}
               alt={`Architecture diagram: ${study.title}`}
               width="1280"
               height="820"

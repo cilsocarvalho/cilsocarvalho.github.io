@@ -16,8 +16,8 @@ export interface CaseStudyData {
 // Order matters: this is the order on the page.
 export const caseStudies: CaseStudyData[] = [
   {
-    slug: "family-club",
-    title: "LG Family Club platform on Amazon ECS",
+    slug: "ecs-platform",
+    title: "Multi-account container platform on Amazon ECS",
     status: "In production",
     summary:
       "Containerized platform on Amazon ECS inside a Control Tower multi-account landing zone, with Aurora, ElastiCache, SQS and EventBridge.",
@@ -122,7 +122,7 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "occurrences-ai",
-    title: "Occurrences Report Intelligence",
+    title: "Conversational analytics assistant on Amazon Bedrock",
     status: "In production",
     summary:
       "Conversational analytics: business users ask questions in Portuguese, English or Korean and get answers from Athena, written by Amazon Nova Pro.",
@@ -173,16 +173,16 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "carrier-integration",
-    title: "Carrier Integration Portal",
+    title: "Event-driven carrier integration",
     status: "In production",
     summary:
-      "Event-driven shipment flow between LG systems and carriers on SQS FIFO queues, Lambda, API Gateway and DynamoDB.",
+      "Event-driven shipment flow between internal logistics systems and carriers on SQS FIFO queues, Lambda, API Gateway and DynamoDB.",
     problem:
-      "Shipments must reach several carriers in order and exactly once, and status updates must come back reliably to LG systems and operations.",
+      "Shipments must reach several carriers in order and exactly once, and status updates must come back reliably to internal systems and operations.",
     built:
-      "Designed the event-driven architecture now running in production: orders reach AWS over Transit Gateway and move through FIFO queues (carrier-payload, carrier-dispatch and carrier-status), each with its own Lambda consumer. Carrier webhooks enter through API Gateway, shipment state lives in DynamoDB and Grafana gives operations a live view. The design went through several iterations following AWS Architecture Icons and Well-Architected guidance.",
+      "Designed the event-driven architecture now running in production: orders reach AWS over Transit Gateway and move through FIFO queues (payload, dispatch and status), each with its own Lambda consumer. Carrier webhooks enter through API Gateway, shipment state lives in DynamoDB and Grafana gives operations a live view. The design went through several iterations following AWS Architecture Icons and Well-Architected guidance.",
     flow: [
-      "LG logistics systems send shipment orders to AWS over Transit Gateway.",
+      "On-premises logistics systems send shipment orders to AWS over Transit Gateway.",
       "A Lambda consumer builds the carrier-specific payload from the payload queue.",
       "The dispatch consumer calls each carrier API.",
       "Carriers post status webhooks, which update shipment state in DynamoDB.",
@@ -190,7 +190,7 @@ export const caseStudies: CaseStudyData[] = [
     decisions: [
       "FIFO queues per stage for ordering and deduplication.",
       "Separate build, dispatch and status consumers, so each stage scales and retries on its own.",
-      "A private hybrid path over Transit Gateway for LG systems.",
+      "A private hybrid path over Transit Gateway for on-premises systems.",
     ],
     result:
       "In production, a slow or failing carrier never blocks the others, and every status change can be traced.",
@@ -198,7 +198,7 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "sales-portal",
-    title: "Sales ADM Portal migration to AWS",
+    title: "Sales portal migration to AWS",
     status: "Architecture",
     summary:
       "Lift-and-shift of a Laravel/PHP and Java portal from VMware to sa-east-1 with WAF, an Application Load Balancer, EC2 and RDS for Oracle Multi-AZ.",
@@ -223,10 +223,10 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "analytics-library",
-    title: "CDP Analytics Library",
+    title: "Authenticated analytics portal",
     status: "Implemented",
     summary:
-      "Authenticated reporting portal for LG Brazil marketing: Vue on CloudFront and S3, Cognito, API Gateway, Lambda and SES, all provisioned with Terraform.",
+      "Authenticated reporting portal for marketing teams: Vue on CloudFront and S3, Cognito, API Gateway, Lambda and SES, all provisioned with Terraform.",
     problem:
       "Marketing teams needed one place for analytics reports, with controlled access and notifications that never expose mailing lists.",
     built:
@@ -272,7 +272,7 @@ export const caseStudies: CaseStudyData[] = [
 ];
 
 export const heroDiagrams = [
-  { slug: "family-club", label: "Containers on ECS" },
+  { slug: "ecs-platform", label: "Containers on ECS" },
   { slug: "eks-platform", label: "Microservices on EKS" },
   { slug: "hybrid-connectivity", label: "Hybrid networking" },
   { slug: "aiops", label: "AIOps on Bedrock" },

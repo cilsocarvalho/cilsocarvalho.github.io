@@ -8,7 +8,7 @@ const Projects = () => (
   <Section
     id="projects"
     title="Case studies"
-    subtitle="Systems from my work at LG CNS. Each one opens with the architecture, then the problem, what I built and the decisions behind it."
+    subtitle="Systems from my professional work, with company and internal names removed. Each one opens with the architecture, then the problem, what I built and the decisions behind it."
   >
     <ol className="divide-y divide-border border-y border-border">
       {caseStudies.map((study) => (
@@ -19,7 +19,7 @@ const Projects = () => (
             aria-label={`Open the ${study.title} case study`}
           >
             <img
-              src={`/architecture/${study.slug}.svg?v=2026-10c`}
+              src={`/architecture/${study.slug}.svg?v=2026-12`}
               alt={`Architecture diagram: ${study.title}`}
               width="1280"
               height="820"

@@ -7,7 +7,7 @@ import path from "node:path";
 
 const SITE = "https://cilsocarvalho.github.io";
 const DIST = path.resolve("dist");
-const DIAGRAM_VERSION = "2026-10c";
+const DIAGRAM_VERSION = "2026-12";
 
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
