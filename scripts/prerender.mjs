@@ -57,7 +57,7 @@ try {
 <meta property="og:image" content="${SITE}/og.png" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
-  :root { color-scheme: light; --fg: #151a2d; --muted: #4d566e; --line: #cfd6e8; --accent: #1c3fae; --bg: #ffffff; --soft: #edf1fb; }
+  :root { color-scheme: light; --fg: #1b1e24; --muted: #5a606b; --line: #dcdee2; --accent: #23272f; --bg: #ffffff; --soft: #f4f5f6; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; }
   .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }

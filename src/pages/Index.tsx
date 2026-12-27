@@ -29,7 +29,7 @@ const Index = () => {
             {photo && <img src={AVATAR} alt="" width="72" height="72" onError={() => setPhoto(false)} />}
             <p>
               I design and run production AWS infrastructure: 12+ accounts, hybrid networking with BGP, containers on
-              ECS and EKS, and infrastructure as code with Terraform. Based in São Paulo, working remotely (UTC-3).
+              ECS and EKS, and infrastructure as code with Terraform. Based in São Paulo, working remotely <span className="nowrap">(UTC-3)</span>.
             </p>
             <p className="actions">
               <a className="button" href={asset("Cilso_Carvalho_CV_EN.pdf")} download>Download résumé</a>
