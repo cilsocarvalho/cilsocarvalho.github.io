@@ -1,11 +1,11 @@
 import Section from "@/components/Section";
-import { timeline } from "@/data/portfolio";
+import { education, timeline } from "@/data/portfolio";
 
 const Timeline = () => (
   <Section
     id="experience"
     title="Experience"
-    subtitle="From enterprise infrastructure to AWS cloud engineering, over 10+ years in IT."
+    subtitle="From enterprise infrastructure to AWS cloud engineering, over more than 10 years in IT."
   >
     <ol className="max-w-4xl divide-y divide-border border-y border-border">
       {timeline.map((item) => (
@@ -21,6 +21,15 @@ const Timeline = () => (
         </li>
       ))}
     </ol>
+    <h3 className="mt-12 text-xl font-semibold">Education</h3>
+    <ul className="mt-4 max-w-4xl space-y-2">
+      {education.map((item) => (
+        <li key={item.name} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-8">
+          <span className="text-[15px] tabular-nums text-muted-foreground">{item.year}</span>
+          <span>{item.name}, <span className="text-muted-foreground">{item.school}</span></span>
+        </li>
+      ))}
+    </ul>
   </Section>
 );
 

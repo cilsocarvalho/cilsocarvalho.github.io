@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Section from "@/components/Section";
 import CaseStudy from "@/components/CaseStudy";
 import StatusBadge from "@/components/StatusBadge";
-import { caseStudies } from "@/data/case-studies";
+import { caseStudies, FEATURED_COUNT } from "@/data/case-studies";
 
 const Projects = () => (
   <Section
@@ -11,7 +11,7 @@ const Projects = () => (
     subtitle="Systems from my professional work, with company and internal names removed. Each one opens with the architecture, then the problem, what I built and the decisions behind it."
   >
     <ol className="divide-y divide-border border-y border-border">
-      {caseStudies.map((study) => (
+      {caseStudies.slice(0, FEATURED_COUNT).map((study) => (
         <li key={study.slug} className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
           <Link
             to={`?project=${study.slug}`}
@@ -42,6 +42,18 @@ const Projects = () => (
         </li>
       ))}
     </ol>
+    <h3 className="mt-16 text-2xl font-semibold">More systems</h3>
+    <ul className="mt-6 grid gap-x-10 gap-y-10 md:grid-cols-2">
+      {caseStudies.slice(FEATURED_COUNT).map((study) => (
+        <li key={study.slug} className="flex flex-col border-t border-border pt-6">
+          <StatusBadge status={study.status} />
+          <h4 className="mt-3 text-xl font-semibold leading-snug">{study.title}</h4>
+          <p className="mt-2 leading-relaxed text-foreground/85">{study.summary}</p>
+          <p className="mb-5 mt-3 text-sm text-muted-foreground">{study.tags.join(", ")}</p>
+          <div className="mt-auto"><CaseStudy slug={study.slug} /></div>
+        </li>
+      ))}
+    </ul>
   </Section>
 );
 

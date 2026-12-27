@@ -54,7 +54,7 @@ const Certifications = () => (
         ))}
       </div>
     </details>
-    <p className="mt-6 text-sm text-muted-foreground">Additional credentials listed on my resume: Oracle Cloud Infrastructure Foundations and Oracle Cloud Data Management Foundations (2023).</p>
+    <p className="mt-6 text-sm text-muted-foreground">Additional credentials: Oracle Cloud Infrastructure Foundations and Oracle Cloud Data Management Foundations (2023).</p>
     <a href="https://www.credly.com/users/cilso-carvalho/badges/credly" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">View public Credly wallet <ArrowUpRight className="h-4 w-4" /></a>
   </Section>
 );

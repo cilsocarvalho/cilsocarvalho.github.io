@@ -320,7 +320,7 @@ def gcp_data():
 def eks_platform():
     d = Diagram("eks-platform", "Occurrence management platform: microservices on Amazon EKS",
                 "Carrier APIs via API Gateway + VPC Link · EKS across 3 AZs · GitOps with Argo CD · SQS + DLQ · Direct Connect to on-premises",
-                "IN DEVELOPMENT")
+                "IN QA")
     d.node("car", 60, 250, A + "Internet.svg", "Carriers", "Partner systems", s=44)
     d.node("bb", 60, 355, "brand:bitbucket", "Bitbucket", "K8s manifests", s=40)
     d.group(120, 108, 970, 664, "cloud", "AWS Cloud")

@@ -54,7 +54,8 @@ try {
 <meta property="og:title" content="${esc(study.title)}" />
 <meta property="og:description" content="${esc(study.summary)}" />
 <meta property="og:url" content="${url}" />
-<meta property="og:image" content="${SITE}/architecture/${study.slug}.svg" />
+<meta property="og:image" content="${SITE}/og.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
   :root { color-scheme: light; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --accent: #1d4ed8; --bg: #ffffff; --soft: #f8fafc; }
   * { box-sizing: border-box; }

@@ -4,6 +4,7 @@ export const EMAIL = "cilsocarvalho@gmail.com";
 
 export const navItems = [
   { label: "Case studies", href: "#projects" },
+  { label: "AI engineering", href: "#ai" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Certifications", href: "#certifications" },
@@ -11,13 +12,13 @@ export const navItems = [
 ];
 
 export const skillGroups = [
+  { title: "AI on AWS", icon: "Activity", items: ["Amazon Bedrock", "Amazon Nova", "Tool calling", "Grounding with runbooks and schema context", "Text-to-SQL", "Python"] },
   { title: "AWS compute & containers", icon: "Cloud", items: ["Amazon ECS", "Amazon EKS", "EC2", "Lambda", "Elastic Beanstalk", "Docker", "Kubernetes"] },
   { title: "Networking & hybrid", icon: "Cloud", items: ["VPC design", "Transit Gateway", "Site-to-Site VPN", "BGP", "Client VPN", "Route 53", "CloudFront", "AWS WAF"] },
   { title: "Infrastructure as code & delivery", icon: "Workflow", items: ["Terraform", "CloudFormation", "GitHub Actions", "Jenkins", "Bitbucket Pipelines", "CI/CD"] },
   { title: "Data & databases", icon: "Database", items: ["Aurora", "RDS (Oracle, MySQL)", "DynamoDB", "ElastiCache", "Athena", "Glue", "BigQuery", "Cloud Composer / Airflow"] },
   { title: "Observability & operations", icon: "Activity", items: ["CloudWatch", "Prometheus", "Grafana", "Linux (RHEL, Ubuntu)", "Incident response"] },
   { title: "Security, governance & FinOps", icon: "ShieldCheck", items: ["AWS Organizations", "Control Tower", "IAM", "GuardDuty", "Secrets Manager", "Cost & Usage Report", "Cost allocation"] },
-  { title: "AI for operations", icon: "Activity", items: ["Amazon Bedrock", "Amazon Nova", "Tool calling", "Python"] },
 ];
 
 export const timeline = [
@@ -28,8 +29,9 @@ export const timeline = [
     "points": [
       "Primary infrastructure administrator for 12+ AWS accounts and 3 GCP data pipeline and data warehouse environments.",
       "Implemented and operate production hybrid connectivity between AWS and on-premises (Site-to-Site and Client VPN, Transit Gateway, BGP).",
-      "Designed and implemented a containerized platform on Amazon ECS in a Control Tower multi-account landing zone; designed a microservices platform on Amazon EKS with Argo CD, now in development.",
-  "Built an AI-assisted operations workflow on Amazon Bedrock and multi-account FinOps reporting (Athena, Lambda, CloudFront).",
+      "Designed and implemented a containerized platform on Amazon ECS in a Control Tower multi-account landing zone; designed a microservices platform on Amazon EKS with Argo CD, now deployed to QA.",
+      "Built a production conversational analytics assistant and an AI-assisted operations workflow on Amazon Bedrock.",
+      "Built multi-account FinOps reporting (Athena, Lambda, CloudFront) and cut BigQuery and Airflow cost by 50%.",
       "Build and maintain AWS infrastructure as code with Terraform and CI/CD pipelines.",
       "Received the company's Merit Employee award in 2026."
     ]
@@ -166,4 +168,28 @@ export const trainingBadges = [
     "status": "Issued 11 Dec 2022",
     "url": "https://www.credly.com/badges/1738b56c-1a0f-4cc8-ab01-9fe23b171f22"
   }
+];
+
+export const education = [
+  { name: "MBA in Cloud Engineering & Architecture", school: "FIAP", year: "2026" },
+  { name: "Degree in Information Technology Management", school: "FAC São Roque", year: "2015" },
+];
+
+export const aiProjects = [
+  {
+    name: "Self-hosted LLM platform on EKS",
+    summary: "vLLM on GPU nodes that Karpenter scales to zero, a RAG service on top, and an evaluation pipeline that compares it with Amazon Bedrock.",
+    tags: ["EKS", "Karpenter", "vLLM", "RAG", "Evaluation"],
+  },
+  {
+    name: "Document assistant with RAG",
+    summary: "Question answering over a company's own documents, with my own retrieval pipeline instead of a managed knowledge base.",
+    tags: ["Python", "RAG", "Terraform", "Next.js"],
+  },
+];
+
+export const nextCertifications = [
+  "AWS Certified AI Practitioner",
+  "Google Cloud Generative AI Leader",
+  "Certified Kubernetes Administrator (CKA)",
 ];

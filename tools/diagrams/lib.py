@@ -43,7 +43,7 @@ STATUS = {
     "IN PRODUCTION": ("#E8F5EE", "#1D8102"),
     "IMPLEMENTED": ("#E8F5EE", "#1D8102"),
     "ARCHITECTURE": ("#EEF2FB", "#2459C9"),
-    "IN DEVELOPMENT": ("#FFF4E5", "#B95E00"),
+    "IN QA": ("#FFF4E5", "#B95E00"),
     "OPERATIONS": ("#FFF4E5", "#B95E00"),
 }
 

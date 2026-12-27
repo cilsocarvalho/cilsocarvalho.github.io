@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import AiEngineering from "@/components/AiEngineering";
 import Timeline from "@/components/Timeline";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
@@ -14,10 +15,10 @@ const Index = () => (
     <main id="main">
       <Hero />
       <Projects />
+      <AiEngineering />
       <Timeline />
       <Skills />
       <Certifications />
-
       <Contact />
     </main>
     <footer className="border-t border-border py-8">

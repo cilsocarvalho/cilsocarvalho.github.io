@@ -1,4 +1,9 @@
 import { useState } from "react";
+import { Download, Linkedin, Github } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { LINKEDIN_URL, GITHUB_URL } from "@/data/portfolio";
+import { caseStudies, heroDiagrams } from "@/data/case-studies";
 
 const AVATAR = "https://avatars.githubusercontent.com/u/92828760?s=240&v=4";
 const facts = [
@@ -7,13 +12,8 @@ const facts = [
   { term: "Experience", value: "10+ years in IT" },
   { term: "Certification", value: "AWS Solutions Architect – Associate" },
   { term: "Based in", value: "São Paulo, Brazil (remote, UTC-3)" },
-  { term: "Languages", value: "Portuguese, English" },
+  { term: "Education", value: "MBA in Cloud Engineering & Architecture" },
 ];
-import { Download, Linkedin, Github } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { LINKEDIN_URL, GITHUB_URL } from "@/data/portfolio";
-import { caseStudies, heroDiagrams } from "@/data/case-studies";
 
 const Hero = () => {
   const [active, setActive] = useState(heroDiagrams[0].slug);
@@ -30,10 +30,10 @@ const Hero = () => {
             ) : null}
             <h1 className="text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">Cilso Carvalho</h1>
           </div>
-          <p className="mt-4 text-xl font-medium sm:text-2xl">Senior Cloud &amp; DevOps Engineer: AWS, Terraform, Kubernetes</p>
+          <p className="mt-4 text-xl font-medium sm:text-2xl">Senior Cloud &amp; DevOps Engineer: AWS, Kubernetes, AI on Bedrock</p>
           <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
-            I design and run production AWS infrastructure: 12+ accounts, hybrid networking with BGP and Direct Connect,
-            Kubernetes on EKS, containers on ECS and AI-assisted operations on Amazon Bedrock. 10+ years in IT, from data-center operations to cloud architecture.
+            I design and run production AWS infrastructure: 12+ accounts, hybrid networking with BGP,
+            containers on ECS and EKS, and generative AI on Amazon Bedrock, including an analytics assistant that business teams use in three languages.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg"><a href="#projects">See the case studies</a></Button>
