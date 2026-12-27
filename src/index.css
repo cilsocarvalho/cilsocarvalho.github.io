@@ -8,7 +8,7 @@
     --foreground: 214 28% 15%;
     --card: 0 0% 100%; --card-foreground: 214 28% 15%;
     --popover: 0 0% 100%; --popover-foreground: 214 28% 15%;
-    --primary: 220 15% 16%; --primary-foreground: 0 0% 100%;
+    --primary: 35 87% 59%; --primary-foreground: 0 0% 100%;
     --secondary: 213 25% 96%; --secondary-foreground: 214 28% 15%;
     --muted: 213 25% 96%; --muted-foreground: 211 12% 40%;
     --accent: 181 100% 24%; --accent-foreground: 0 0% 100%;
@@ -119,3 +119,39 @@ h1, h2, h3, h4 { font-family: inherit; letter-spacing: -0.015em; line-height: 1.
   .tour button { flex-direction: row; } .plain, .tint > .wrap { padding-block: 60px; }
 }
 .nowrap { white-space: nowrap; }
+
+/* Dark layout: name and navigation stay on the left, content scrolls on the right. */
+:root {
+  color-scheme: dark;
+  --graphite: #e9ebef; --graphite-deep: #fff; --ink: #e9ebef; --soft: #a4abb8; --ground: #171a20; --panel: #1f232b;
+  --rule: #353b46; --tint: #1f232b; --step: #f2a33a; --step-tint: #3a2f1d;
+}
+body { background: var(--ground); }
+.field { background: var(--ground); }
+.button, .tour-bar button.solid, .rail a[aria-current] { color: #171a20; }
+.button:hover, .tour-bar button.solid:hover { background: #fff; }
+.explorer { background: transparent; border: 0; }
+.projects, .tint { background: transparent; border: 0; }
+.tour-bar button, .project footer button { background: transparent; }
+.tour button:hover, .rail a:hover { background: var(--panel); }
+.rail a[aria-current]:hover { background: var(--graphite); }
+.number { background: #e9ebef; color: #171a20; }
+.contact { background: var(--panel); }
+.contact .button { color: #171a20; }
+@media (min-width: 1100px) {
+  #root { display: grid; grid-template-columns: 340px minmax(0, 1fr); max-width: 1480px; margin: 0 auto; }
+  .field:not(.contact) { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 56px 0 40px 40px; }
+  .field:not(.contact) > .wrap { padding: 0; margin: 0; }
+  .brand { display: none; }
+  .hero { display: block; } .hero h1 { font-size: 3.4rem; } .role { font-size: 1.2rem; margin: 14px 0 26px; }
+  .hero > div:last-child > p:not(.actions) { color: var(--soft); font-size: 16px; }
+  .top { margin-top: 34px !important; } .top nav { flex-direction: column; gap: 0; } .top a { padding: 7px 0; }
+  main, .contact { grid-column: 2; }
+  main > section, .projects { padding-block: 56px !important; } .tint > .wrap { padding-block: 0; }
+  .wrap { padding-inline: 56px 40px; }
+  .explorer { display: block; }
+  .rail { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; border: 0; border-block: 1px solid var(--rule); padding: 18px 0; }
+  .rail-group + .rail-group { margin: 0; } .rail h3 { padding: 0 10px 6px; } .rail a { padding: 7px 10px; font-size: 15px; border-radius: 4px; }
+  .project { border: 0; margin: 0; padding: 32px 0 0; }
+  .jobs > li { grid-template-columns: 175px minmax(0, 1fr); } .jobs > li > ul { grid-column: 2; }
+}

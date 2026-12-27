@@ -57,7 +57,7 @@ try {
 <meta property="og:image" content="${SITE}/og.png" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
-  :root { color-scheme: light; --fg: #1b1e24; --muted: #5a606b; --line: #dcdee2; --accent: #23272f; --bg: #ffffff; --soft: #f4f5f6; }
+  :root { color-scheme: dark; --fg: #e9ebef; --muted: #a4abb8; --line: #353b46; --accent: #e9ebef; --bg: #171a20; --soft: #1f232b; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; }
   .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
@@ -72,7 +72,7 @@ try {
   .grid { display: grid; gap: 28px 48px; margin-top: 32px; }
   @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
   h2 { margin: 0 0 8px; font-size: 19px; }
-  p, li { color: #1e293b; }
+  p, li { color: var(--fg); }
   ol, ul { margin: 0; padding-left: 22px; }
   li + li { margin-top: 8px; }
   .result { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
